@@ -498,7 +498,7 @@ class AsyncFaceLandmarker:
         self._submitted_at: dict[int, float] = {}
         self._last_timestamp_ms = -1
         opts = vision.FaceLandmarkerOptions(
-            base_options=mp_python.BaseOptions(model_asset_path=str(MODEL)),
+            base_options=mp_python.BaseOptions(model_asset_buffer=MODEL.read_bytes()),
             running_mode=vision.RunningMode.LIVE_STREAM,
             num_faces=1,
             output_face_blendshapes=True,

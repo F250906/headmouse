@@ -31,7 +31,7 @@ def _self_test(result_path: str) -> int:
         with Image.open(logo) as image:
             image.verify()
         options = vision.FaceLandmarkerOptions(
-            base_options=mp_python.BaseOptions(model_asset_path=str(model)),
+            base_options=mp_python.BaseOptions(model_asset_buffer=model.read_bytes()),
             running_mode=vision.RunningMode.IMAGE,
             output_face_blendshapes=True,
             output_facial_transformation_matrixes=True,

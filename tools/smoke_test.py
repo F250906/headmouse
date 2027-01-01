@@ -23,7 +23,7 @@ from mediapipe.tasks.python import vision
 
 def build_pose() -> vision.PoseLandmarker:
     opts = vision.PoseLandmarkerOptions(
-        base_options=mp_python.BaseOptions(model_asset_path=str(MODELS / "pose_landmarker_lite.task")),
+        base_options=mp_python.BaseOptions(model_asset_buffer=(MODELS / "pose_landmarker_lite.task").read_bytes()),
         running_mode=vision.RunningMode.IMAGE,
         num_poses=1,
     )
@@ -32,7 +32,7 @@ def build_pose() -> vision.PoseLandmarker:
 
 def build_hands() -> vision.HandLandmarker:
     opts = vision.HandLandmarkerOptions(
-        base_options=mp_python.BaseOptions(model_asset_path=str(MODELS / "hand_landmarker.task")),
+        base_options=mp_python.BaseOptions(model_asset_buffer=(MODELS / "hand_landmarker.task").read_bytes()),
         running_mode=vision.RunningMode.IMAGE,
         num_hands=1,
     )
@@ -41,7 +41,7 @@ def build_hands() -> vision.HandLandmarker:
 
 def build_face() -> vision.FaceLandmarker:
     opts = vision.FaceLandmarkerOptions(
-        base_options=mp_python.BaseOptions(model_asset_path=str(MODELS / "face_landmarker.task")),
+        base_options=mp_python.BaseOptions(model_asset_buffer=(MODELS / "face_landmarker.task").read_bytes()),
         running_mode=vision.RunningMode.IMAGE,
         num_faces=1,
     )

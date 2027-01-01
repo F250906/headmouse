@@ -79,7 +79,12 @@ class CameraSkin:
         self._shade_cache: dict[tuple[int, int, int], np.ndarray] = {}
         self._texture_cache: dict[tuple[int, int], np.ndarray] = {}
         if logo_path:
-            loaded = cv2.imread(str(logo_path), cv2.IMREAD_UNCHANGED)
+            # 由 Python 读取文件，避免 Windows 下中文目录导致 OpenCV 找不到图标。
+            try:
+                data = np.frombuffer(Path(logo_path).read_bytes(), dtype=np.uint8)
+                loaded = cv2.imdecode(data, cv2.IMREAD_UNCHANGED) if data.size else None
+            except (OSError, cv2.error):
+                loaded = None
             if loaded is not None and loaded.ndim == 3 and loaded.shape[2] == 4:
                 target_h = 58
                 target_w = max(1, round(loaded.shape[1] * target_h / loaded.shape[0]))

@@ -1,7 +1,7 @@
 # 头控鼠标
 Windows 桌面应用。利用普通摄像头采集面部动作，使用 MediaPipe Face Landmarker 估计头姿与表情。
 
-这是汪汪队的 Python 课程设计。程序、测试和模型与实验报告采用的本地版本 `3c6bab1` 一致，另附离线实验复现脚本。
+这是汪汪队的 Python 课程设计。基于实验报告采用的本地版本 `3c6bab1`，补充了 Windows 中文路径兼容处理和离线实验复现脚本。
 
 ## 启动
 用 Git 克隆本仓库，或通过 **Code → Download ZIP** 下载并完整解压到可写目录。在包含本文件的目录中打开 PowerShell，使用 Windows 和 Python 3.13。首次安装依赖需要联网。模型已随包提供。
